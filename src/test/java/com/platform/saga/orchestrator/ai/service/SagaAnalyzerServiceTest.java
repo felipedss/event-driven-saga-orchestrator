@@ -74,7 +74,10 @@ class SagaAnalyzerServiceTest {
         StageResult.success(StageName.EXECUTION_ANALYSIS, new Object(), null);
     WorkflowResult<SagaAnalysisResult> workflowResult =
         new WorkflowResult<>(
-            UUID.randomUUID(), true, List.of(stageResult), new SagaAnalysisResult(null, null));
+            UUID.randomUUID(),
+            true,
+            List.of(stageResult),
+            new SagaAnalysisResult(null, null, null, null));
     when(sagaAnalysisWorkflow.run(any(), any())).thenReturn(workflowResult);
 
     SagaAnalysisResponse response = sagaAnalyzerService.analyze(sagaId);
@@ -96,7 +99,10 @@ class SagaAnalyzerServiceTest {
             StageName.EXECUTION_ANALYSIS, StageStatus.PROVIDER_ERROR, "no API key", null);
     WorkflowResult<SagaAnalysisResult> workflowResult =
         new WorkflowResult<>(
-            UUID.randomUUID(), false, List.of(failedStage), new SagaAnalysisResult(null, null));
+            UUID.randomUUID(),
+            false,
+            List.of(failedStage),
+            new SagaAnalysisResult(null, null, null, null));
     when(sagaAnalysisWorkflow.run(any(), any())).thenReturn(workflowResult);
 
     SagaAnalysisResponse response = sagaAnalyzerService.analyze(sagaId);
